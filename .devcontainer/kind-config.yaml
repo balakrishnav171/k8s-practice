@@ -1,0 +1,11 @@
+kind: Cluster
+apiVersion: kind.x-k8s.io/v1alpha4
+name: practice
+nodes:
+  - role: control-plane
+    extraPortMappings:
+      # Map a NodePort range onto the container so services are reachable
+      # from the Codespace without kubectl port-forward.
+      - containerPort: 30080
+        hostPort: 30080
+        protocol: TCP
